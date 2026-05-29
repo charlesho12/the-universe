@@ -12,6 +12,9 @@ function buildBreadcrumb(pathname: string): { label: string; href: string }[] {
   if (pathname.startsWith("/spaces/finance")) {
     crumbs.push({ label: "FINANCE", href: "/spaces/finance" });
   }
+  if (pathname.startsWith("/spaces/news")) {
+    crumbs.push({ label: "NEWS", href: "/spaces/news" });
+  }
   return crumbs;
 }
 
