@@ -2,8 +2,8 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Activity, Cpu } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import { Activity, Cpu, ChevronLeft } from "lucide-react";
 
 function buildBreadcrumb(pathname: string): { label: string; href: string }[] {
   const crumbs: { label: string; href: string }[] = [
@@ -17,8 +17,10 @@ function buildBreadcrumb(pathname: string): { label: string; href: string }[] {
 
 export default function TopBar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [time, setTime] = useState<string>("");
   const crumbs = buildBreadcrumb(pathname);
+  const isHome = pathname === "/";
 
   useEffect(() => {
     function tick() {
@@ -43,12 +45,12 @@ export default function TopBar() {
       <div className="flex h-10 items-center justify-between px-4">
         {/* Left — logo + breadcrumb */}
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-1.5">
+          <Link href="/" className="flex items-center gap-1.5 group">
             <Cpu size={13} className="text-universe-amber animate-pulse-dot" />
-            <span className="text-[11px] font-bold tracking-[0.2em] text-universe-amber glow-amber">
+            <span className="text-[11px] font-bold tracking-[0.2em] text-universe-amber glow-amber group-hover:opacity-70 transition-opacity duration-150">
               THE UNIVERSE
             </span>
-          </div>
+          </Link>
 
           {crumbs.length > 1 && (
             <>
@@ -66,8 +68,20 @@ export default function TopBar() {
           )}
         </div>
 
-        {/* Right — status + clock */}
+        {/* Right — back button + status + clock */}
         <div className="flex items-center gap-4">
+          {!isHome && (
+            <>
+              <button
+                onClick={() => router.back()}
+                className="flex items-center gap-1 text-[10px] tracking-widest text-universe-muted hover:text-universe-amber transition-colors duration-150 group"
+              >
+                <ChevronLeft size={11} className="group-hover:-translate-x-0.5 transition-transform duration-150" />
+                BACK
+              </button>
+              <div className="h-3 w-px bg-universe-border" />
+            </>
+          )}
           <div className="flex items-center gap-1.5">
             <Activity size={11} className="text-universe-green" />
             <span className="text-[10px] text-universe-muted tracking-widest">NOMINAL</span>
