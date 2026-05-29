@@ -24,6 +24,17 @@ export const spaces: Space[] = [
     classification: "UNRESTRICTED",
     sector: "FINANCIAL OPERATIONS",
   },
+  {
+    id: "news",
+    name: "News",
+    codename: "SECTOR-N1",
+    description: "Global intelligence aggregation. Finance, technology, geopolitics, and market-moving events.",
+    route: "/spaces/news",
+    status: "STANDBY",
+    agentCount: 0,
+    classification: "UNRESTRICTED",
+    sector: "INTELLIGENCE OPERATIONS",
+  },
 ];
 
 export function getSpace(id: string): Space | undefined {
