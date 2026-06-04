@@ -3,7 +3,7 @@ import ScanLine from "@/components/ui/ScanLine";
 import AgentPanel from "@/components/finance/AgentPanel";
 import ActivityPanel from "@/components/finance/ActivityPanel";
 import PortfolioPanel from "@/components/finance/PortfolioPanel";
-import MarketPanel from "@/components/finance/MarketPanel";
+import QuantResearchPanel from "@/components/finance/QuantResearchPanel";
 import StrategyPanel from "@/components/finance/StrategyPanel";
 import LogsPanel from "@/components/finance/LogsPanel";
 import DataStreamPanel from "@/components/finance/DataStreamPanel";
@@ -63,7 +63,7 @@ export default function FinanceSpace() {
           {/* Row 1 — 4 columns */}
           <AgentPanel />
           <ActivityPanel />
-          <MarketPanel />
+          <QuantResearchPanel />
           <SystemStatusPanel />
 
           {/* Row 2 — spans */}

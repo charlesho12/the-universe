@@ -40,3 +40,5 @@ export const spaces: Space[] = [
 export function getSpace(id: string): Space | undefined {
   return spaces.find((s) => s.id === id);
 }
+
+export const RESEARCHER_ROUTE = "/spaces/finance/researcher";
